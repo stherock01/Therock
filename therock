@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stherock - Questions Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #34495e;
+            padding: 10px;
+            flex-wrap: wrap;
+        }
+        nav button {
+            background-color: transparent;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        nav button:hover, nav button.active {
+            background-color: #1abc9c;
+        }
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .section-container {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .section-container.active {
+            display: block;
+        }
+        .question-card {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .question-card:last-child {
+            border-bottom: none;
+        }
+        .question {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .options {
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+        .answer-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .answer {
+            display: none;
+            color: #27ae60;
+            font-weight: bold;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #eafaf1;
+            border-left: 4px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>STHEROCK</h1>
+        <p>Aapka Apna Question Bank</p>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="showSection('math')">Math</button>
+        <button class="tab-btn" onclick="showSection('reasoning')">Reasoning</button>
+        <button class="tab-btn" onclick="showSection('hindi')">Hindi</button>
+        <button class="tab-btn" onclick="showSection('gkgs')">GK / GS</button>
+    </nav>
+
+    <main>
+        <!-- Math Section -->
+        <div id="math" class="section-container active">
+            <h2>Math Questions</h2>
+            <div class="question-card">
+                <div class="question">Q1: 100 ka factorial kitna hota hai, iske factors kaise nikalte hain?</div>
+                <button class="answer-btn" onclick="toggleAnswer('ans-math-1')">Show Answer</button>
+                <div id="ans-math-1" class="answer">Answer: 100! ek bahut bada number hota hai. Isme number of zeros nikalne ke liye 100 ko 5 se divide karte hain.</div>
+            </div>
+            <!-- Aap yahan aur questions add kar sakte hain -->
+        </div>
+
+        <!-- Reasoning Section -->
+        <div id="reasoning" class="section-container">
+            <h2>Reasoning Questions</h2>
+            <div class="question-card">
+                <div class="question">Q1: Agar A, B ka bhai hai aur C, A ki behen hai, toh C ka B se kya rishta hai?</div>
+                <button class="answer-btn" onclick="toggleAnswer('ans-res-1')">Show Answer</button>
+                <div id="ans-res-1" class="answer">Answer: Behen (Sister).</div>
+            </div>
+        </div>
+
+        <!-- Hindi Section -->
+        <div id="hindi" class="section-container">
+            <h2>Hindi Questions</h2>
+            <div class="question-card">
+                <div class="question">Q1: 'Panchlait' kahani ka mukhya uddeshya kya hai?</div>
+                <button class="answer-btn" onclick="toggleAnswer('ans-hin-1')">Show Answer</button>
+                <div id="ans-hin-1" class="answer">Answer: Gaon ke logon ka bholaapan aur aapsi matbhed ke bawajood zarurat padne par ek jut hona iska uddeshya hai.</div>
+            </div>
+        </div>
+
+        <!-- GK/GS Section -->
+        <div id="gkgs" class="section-container">
+            <h2>GK / GS Questions</h2>
+            <div class="question-card">
+                <div class="question">Q1: Bharat ka Samvidhan kab laagoo hua tha?</div>
+                <button class="answer-btn" onclick="toggleAnswer('ans-gk-1')">Show Answer</button>
+                <div id="ans-gk-1" class="answer">Answer: 26 January 1950.</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Section change karne ka function
+        function showSection(sectionId) {
+            // Hide all sections
+            let sections = document.querySelectorAll('.section-container');
+            sections.forEach(sec => sec.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            let buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show target section and highlight button
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Answer dikhane/chhupane ka function
+        function toggleAnswer(answerId) {
+            let answerDiv = document.getElementById(answerId);
+            if (answerDiv.style.display === "block") {
+                answerDiv.style.display = "none";
+            } else {
+                answerDiv.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
